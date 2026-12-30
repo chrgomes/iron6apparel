@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'I6T_VERSION', '1.0.0' );
+define( 'I6T_VERSION', '1.0.1' );
 
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/customizer.php';

@@ -33,7 +33,7 @@ cd theme-src && npm run css   # styles only
 cd theme-src && npm run js    # script only
 ```
 
-Compiled assets are committed, so the host never needs Node. When you release a change, raise `Version` in the theme's `style.css`, or `Version` and `I6_VERSION` in `iron6-core.php`, so browsers fetch the new files.
+Compiled assets are committed, so the host never needs Node. When you release a change, raise `Version` in the theme's `style.css` and `I6T_VERSION` in its `functions.php`, or `Version` and `I6_VERSION` in `iron6-core.php`, so browsers fetch the new files.
 
 ## Logo
 
