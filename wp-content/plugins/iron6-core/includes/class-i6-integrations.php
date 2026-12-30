@@ -76,14 +76,18 @@ class I6_Integrations {
 	private static function item( WC_Product $product, int $qty = 1, ?float $price = null ): array {
 		$parent = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
 		$terms  = get_the_terms( $parent, 'product_cat' );
+		$terms  = is_array( $terms ) ? $terms : array();
+		$top    = current( wp_list_filter( $terms, array( 'parent' => 0 ) ) );
+		$sub    = current( wp_list_filter( $terms, array( 'parent' => 0 ), 'NOT' ) );
 		return array(
-			'item_id'       => $product->get_sku() ? $product->get_sku() : (string) $product->get_id(),
-			'item_name'     => $product->get_title(),
-			'item_brand'    => 'Iron 6 Apparel',
-			'item_category' => $terms && ! is_wp_error( $terms ) ? $terms[0]->name : '',
-			'item_variant'  => $product->is_type( 'variation' ) ? wc_get_formatted_variation( $product, true, false ) : '',
-			'price'         => $price ?? (float) wc_get_price_to_display( $product ),
-			'quantity'      => $qty,
+			'item_id'        => $product->get_sku() ? $product->get_sku() : (string) $product->get_id(),
+			'item_name'      => $product->get_title(),
+			'item_brand'     => 'Iron 6 Apparel',
+			'item_category'  => $top ? $top->name : '',
+			'item_category2' => $sub ? $sub->name : '',
+			'item_variant'   => $product->is_type( 'variation' ) ? wc_get_formatted_variation( $product, true, false ) : '',
+			'price'          => $price ?? (float) wc_get_price_to_display( $product ),
+			'quantity'       => $qty,
 		);
 	}
 

@@ -100,6 +100,18 @@
 			var sku = document.querySelector( '.product_meta .sku' );
 			item.quantity = qty ? Number( qty.value ) || 1 : 1;
 			item.item_id = sku ? sku.textContent.trim() : item.item_id;
+			// Use the price and options of the chosen variation, not the parent product.
+			var id = form.querySelector( '[name=variation_id]' );
+			var match = id && JSON.parse( form.dataset.product_variations || '[]' ).find( function ( v ) {
+				return String( v.variation_id ) === id.value;
+			} );
+			if ( match ) {
+				item.item_id = match.sku || item.item_id;
+				item.price = match.display_price;
+				item.item_variant = Array.from( form.querySelectorAll( '.variations select' ) ).map( function ( s ) {
+					return s.options[ s.selectedIndex ].text;
+				} ).join( ', ' );
+			}
 			send( 'add_to_cart', { value: item.price * item.quantity, items: [ item ] } );
 		}
 	} );

@@ -63,8 +63,8 @@ class I6_Dashboard {
 			echo '<p class="i6-empty">' . esc_html__( 'No sales in this period.', 'iron6-core' ) . '</p>';
 			return;
 		}
-		$mag   = 10 ** floor( log10( $max ) );
-		$top   = $mag;
+		$mag = 10 ** floor( log10( $max ) );
+		$top = $mag;
 		foreach ( array( 1, 2, 2.5, 5, 10 ) as $step ) {
 			if ( $step * $mag >= $max ) {
 				$top = $step * $mag;

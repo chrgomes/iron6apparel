@@ -74,6 +74,10 @@ class I6_Setup {
 
 	/** Core WooCommerce options. */
 	public static function settings(): void {
+		// Until launch, hide the whole site rather than only the shop pages. A live store is left alone.
+		if ( 'yes' === get_option( 'woocommerce_coming_soon' ) ) {
+			update_option( 'woocommerce_store_pages_only', 'no' );
+		}
 		$options = array(
 			'woocommerce_currency'                         => 'CAD',
 			'woocommerce_default_country'                  => 'CA:ON',
@@ -354,19 +358,19 @@ class I6_Setup {
 	/** Create any missing pages from templates in demo/pages. */
 	public static function pages(): void {
 		$pages = array(
-			'home'                => 'Home',
-			'new-arrivals'        => 'New Arrivals',
-			'best-sellers'        => 'Best Sellers',
-			'sale'                => 'Sale',
-			'about'               => 'About Iron 6',
-			'contact'             => 'Contact',
-			'faq'                 => 'FAQ',
-			'shipping'            => 'Shipping Information',
-			'returns'             => 'Returns and Exchanges',
-			'size-guide'          => 'Size Guide',
-			'order-tracking'      => 'Order Tracking',
-			'privacy-policy'      => 'Privacy Policy',
-			'terms'               => 'Terms and Conditions',
+			'home'           => 'Home',
+			'new-arrivals'   => 'New Arrivals',
+			'best-sellers'   => 'Best Sellers',
+			'sale'           => 'Sale',
+			'about'          => 'About Iron 6',
+			'contact'        => 'Contact',
+			'faq'            => 'FAQ',
+			'shipping'       => 'Shipping Information',
+			'returns'        => 'Returns and Exchanges',
+			'size-guide'     => 'Size Guide',
+			'order-tracking' => 'Order Tracking',
+			'privacy-policy' => 'Privacy Policy',
+			'terms'          => 'Terms and Conditions',
 		);
 		$ids   = array();
 		foreach ( $pages as $slug => $title ) {
@@ -690,7 +694,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	/**
 	 * Iron 6 store setup.
 	 */
-	class I6_Setup_CLI { // phpcs:ignore Generic.Files.OneObjectStructurePerFile
+	class I6_Setup_CLI { // phpcs:ignore Generic.Files.OneObjectStructurePerFile, Generic.Classes.OpeningBraceSameLine
 
 		/**
 		 * Configure the store.

@@ -101,6 +101,10 @@ $make = function ( int $qty, string $email, string $date = '' ) use ( $v ) {
 	return $o;
 };
 $email = "buyer-$tag@example.test";
+sleep( 6 ); // Let orders from an earlier run reach the reports before taking the baseline.
+$run_queue();
+WC_Cache_Helper::get_transient_version( 'woocommerce_reports', true );
+\Automattic\WooCommerce\Admin\API\Reports\Cache::invalidate();
 $base = I6_Reporting::kpis( I6_Reporting::range( 'today' ) );
 $run_queue();
 $o1 = $make( 3, $email );
