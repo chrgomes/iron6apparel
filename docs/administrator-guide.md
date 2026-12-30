@@ -87,6 +87,7 @@ New orders can take a few minutes to show. Tax and coupon reports are in WooComm
 
 - **Iron 6 > Customers**: orders and spending for each customer.
 - **Iron 6 > Newsletter**: people who confirmed by email. Download the CSV into your email service, and only email those marked as subscribed. The CSV includes a personal unsubscribe link for each person. Put it in your mailings, or use your email service's own link and treat its list as the main one.
+- Before launch, the coming-soon page collects sign-ups too. They are listed with the source `coming-soon`.
 - For a request to see or delete someone's data, use Tools > Export Personal Data or Erase Personal Data. Returns and newsletter records are included.
 
 ## Changing the site

@@ -108,7 +108,7 @@ class I6_Newsletter {
 		$bot  = ! empty( $_POST['website'] );
 		$ok   = ! empty( $_POST['consent'] ) && is_email( sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ) );
 		if ( $ok && ! $bot && ! i6_throttled( 'subscribe' ) ) {
-			self::subscribe( sanitize_email( wp_unslash( $_POST['email'] ) ), 'footer' );
+			self::subscribe( sanitize_email( wp_unslash( $_POST['email'] ) ), 'coming-soon' === sanitize_key( wp_unslash( $_POST['source'] ?? '' ) ) ? 'coming-soon' : 'footer' );
 		}
 		// phpcs:enable
 		wp_safe_redirect( add_query_arg( 'i6_news', $ok ? 'check' : 'invalid', remove_query_arg( 'i6_news', $back ) ) . '#newsletter' );

@@ -1,6 +1,7 @@
 /* Clean install through the admin screens, then analytics consent.
-   Usage: node install.js <url> [screenshot-folder]   Env: ADMIN_USER, ADMIN_PASS. Use only on an empty test site
+   Usage: node install.js <url> [screenshot-folder]   Env: ADMIN_USER, ADMIN_PASS, MAIL (file written by support/mail-catcher.php). Use only on an empty test site
    where WooCommerce, Iron 6 Core and the Iron 6 theme are uploaded but not active. */
+const fs = require( 'fs' );
 const { chromium } = require( 'playwright' );
 const base = process.argv[ 2 ];
 let failed = 0;
@@ -71,10 +72,37 @@ const ok = ( name, good, extra = '' ) => {
 
 	const closed = await visit();
 	await closed.page.goto( `${ base }/` );
-	if ( process.argv[ 3 ] ) {
-		await closed.page.screenshot( { path: `${ process.argv[ 3 ] }/coming-soon.png` } );
+	const soon = closed.page;
+	ok( 'a new store stays hidden behind the coming-soon page', /coming soon/i.test( await soon.textContent( 'h1' ) ) && ! await soon.locator( '.site-header, li.product' ).count() );
+	await soon.goto( `${ base }/shop/` );
+	ok( 'the shop is hidden too', /coming soon/i.test( await soon.textContent( 'h1' ) ) && ! await soon.locator( 'li.product' ).count() );
+	await soon.locator( '.i6-consent button', { hasText: /decline/i } ).click();
+	for ( const width of [ 320, 390, 768, 1440 ] ) {
+		await soon.setViewportSize( { width, height: 844 } );
+		if ( process.argv[ 3 ] ) {
+			await soon.screenshot( { path: `${ process.argv[ 3 ] }/coming-soon-${ width }.png`, fullPage: true } );
+		}
+		ok( `coming soon fits ${ width }px`, await soon.evaluate( () => document.documentElement.scrollWidth <= innerWidth ) );
 	}
-	ok( 'a new store stays hidden behind the coming-soon page', /great things|coming soon/i.test( await closed.page.locator( 'body' ).innerText() ), await closed.page.title() );
+	const email = `early-${ Date.now() }@example.test`;
+	const box = soon.locator( '.soon__form [name=consent]' );
+	ok( 'sign-up consent is not pre-ticked', ! await box.isChecked() );
+	await soon.fill( '#news-email', email );
+	await soon.click( '.soon__form .button' );
+	ok( 'sign-up needs consent', ! soon.url().includes( 'i6_news' ) );
+	await box.check();
+	await soon.click( '.soon__form .button' );
+	await soon.waitForURL( /i6_news=check/ );
+	ok( 'sign-up asks the visitor to confirm', /check your inbox/i.test( await soon.textContent( '.newsletter__note' ) ) );
+	const row = async () => {
+		await admin.goto( `${ base }/wp-admin/admin.php?page=iron6-news` );
+		return admin.locator( 'tr', { hasText: email } ).innerText();
+	};
+	ok( 'the owner sees where the sign-up came from', /coming-soon/.test( await row() ), await row() );
+	const sent = fs.readFileSync( process.env.MAIL, 'utf8' ).trim().split( '\n' ).map( ( l ) => JSON.parse( l ) ).filter( ( m ) => m.to === email ).pop();
+	await soon.goto( sent.message.match( /href="([^"]*i6_confirm[^"]*)"/ )[ 1 ].replace( /&#0?38;|&amp;/g, '&' ) );
+	ok( 'the emailed link confirms before launch', /subscribed/i.test( await soon.textContent( '.newsletter__note' ) ) );
+	ok( 'the subscriber is listed as confirmed', /subscribed/i.test( await row() ), await row() );
 	await admin.goto( `${ base }/wp-admin/admin.php?page=wc-settings&tab=site-visibility` );
 	await admin.locator( 'input[type=radio][value=no]' ).first().check();
 	await admin.click( 'button[name=save], .woocommerce-save-button' );
