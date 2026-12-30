@@ -10,6 +10,7 @@ WordPress and WooCommerce store for Iron 6 Apparel. This repository holds only o
 | `bin/build.sh` | Builds the two installable zip files into `dist/` |
 | `tests` | Automated tests |
 | `tools` | Script that draws the sample garment pictures |
+| `brand` | Official logos |
 | `docs` | Guides, listed below |
 
 ## Guides
@@ -37,4 +38,9 @@ Compiled assets are committed, so the host never needs Node. When you release a 
 
 ## Logo
 
-`wp-content/themes/iron6/assets/images/iron6-logo.png` is the supplied artwork, unmodified. Use it whole. Do not crop, recolour, redraw or split it.
+Both official logos are in `brand`:
+
+- `iron6-logo-primary.png`: the supplied artwork, unmodified. The website uses this one, from `wp-content/themes/iron6/assets/images/iron6-logo.png`.
+- `iron6-logo-horizontal.png`: the approved side-by-side version for wide spaces, made from the same artwork. It is enlarged from a 1024-pixel original, so have it redrawn as a vector file before printing.
+
+Use either one whole. Do not crop, recolour, redraw or split them.
