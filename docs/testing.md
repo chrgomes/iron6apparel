@@ -23,14 +23,14 @@ ADMIN_USER=... ADMIN_PASS=... node install.js https://empty-test-site [screensho
 
 The browser tests need Node and Playwright. `e2e.js` reads emails that `support/mail-catcher.php` captures; copy that file to `wp-content/mu-plugins` on the test site.
 
-## Results for version 1.0.0
+## Results for theme 1.0.1 and plugin 1.0.0
 
 On PHP 8.3, WordPress 7.1.5, WooCommerce 11.4.2 and MariaDB 10.11, in a local test environment:
 
 | Check | Result |
 |---|---|
 | Integration | 81 of 81 passed |
-| Browser, with the Stripe 11.3.0 and PayPal 4.2.3 extensions active | 94 of 94 passed |
+| Browser, with the Stripe 11.3.0 and PayPal 4.2.3 extensions active | 96 of 96 passed |
 | Clean install from the zips, with a different table prefix | 14 of 14 passed |
 | Product import template | 2 products and 8 variations imported, no failures |
 | Database backup and restore | Restored copy had identical checksums on all 60 tables |

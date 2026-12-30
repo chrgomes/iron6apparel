@@ -136,9 +136,11 @@ label { font-weight: 600; margin-bottom: .35rem; }
 .hero__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; }
 .hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba($ink, .85), rgba($ink, .15) 75%), linear-gradient(0deg, rgba($ink, .7), transparent 50%); }
 .hero__copy { padding-block: 3rem clamp(2.5rem, 6vw, 5rem); h1 { max-width: 7em; margin: 0 0 1rem; font-size: clamp(3.75rem, 13vw, 10rem); line-height: .92; letter-spacing: -.02em; } p { max-width: 30rem; margin-bottom: 1.75rem; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); font-weight: 500; } }
+.hero--404 { min-height: min(68vh, 640px); .hero__copy h1 { max-width: none; font-size: clamp(3.25rem, 9vw, 7rem); } .hero__copy .hero__code { margin-bottom: .75rem; font-weight: 700; text-transform: uppercase; } }
+.hero__search { max-width: 34rem; margin-bottom: 1.25rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; .button { min-width: 11rem; } }
 .hero:not(.hero--photo) .button:first-child { outline-offset: 3px; }
-@media (max-width: 575px) { .hero__actions .button { flex: 1; min-width: 0; padding-inline: 1rem; } }
+@media (max-width: 575px) { .hero__actions .button { flex: 1; min-width: 0; padding-inline: 1rem; } .hero--404 .hero__actions .button:last-child { flex-basis: 100%; } }
 .collections { display: grid; gap: 1rem; @media (min-width: 768px) { grid-template-columns: repeat(3, 1fr); } }
 .collection { position: relative; display: block; overflow: hidden; background: #dcdee0; text-decoration: none; }
 .collection__media { display: block; aspect-ratio: 4 / 5; img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; } }

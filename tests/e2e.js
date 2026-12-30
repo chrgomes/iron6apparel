@@ -64,6 +64,11 @@ const suites = {
 			check( `Page /${ p }/`, ( await page.goto( `${ base }/${ p }${ p.includes( '.' ) ? '' : '/' }` ) ).status() === 200 );
 		}
 		check( 'Missing page is a 404', ( await page.goto( base + '/nope/' ) ).status() === 404 );
+		check( 'Missing page offers search, collections and products', await page.locator( '.hero--404 input[type=search]' ).isVisible() && await page.locator( '.hero--404 .hero__actions a' ).count() === 3 && await page.locator( 'ul.products li.product' ).count() > 0 );
+		await page.fill( '.hero--404 input[type=search]', 'hoodie' );
+		await page.press( '.hero--404 input[type=search]', 'Enter' );
+		await page.waitForURL( /s=hoodie/ );
+		check( 'Search from the missing page finds products', await page.locator( 'li.product' ).count() > 0 );
 		await page.goto( base + '/shop/' );
 		await page.click( '.filters__options--colour a:has-text("Red")' );
 		await page.click( '.filters__options--size a:text-is("XXL")' ).catch( () => {} );
