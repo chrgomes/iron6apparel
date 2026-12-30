@@ -23,7 +23,7 @@ Build and test on a staging site first. Take payments live last.
 
 With SSH, `wp iron6 setup --taxes=gst` and `wp iron6 samples` do the same.
 
-Setup hides the whole site from visitors until you launch. You can still see it while signed in as an administrator.
+Setup hides the whole site from visitors until you launch. You can still see it while signed in as an administrator. Visitors see a coming-soon page with an email sign-up. Before you share it, set up email (section 5), because each sign-up must be confirmed from an emailed link, and enter your address in WooCommerce > Settings > General, which the page then shows. The sign-up page needs WooCommerce 11.4 or later; older versions show WooCommerce's own page.
 
 ## 3. Payments
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Iron 6 Core
  * Description:       Iron 6 Apparel business functionality that WooCommerce does not provide: stock ledger, returns, management dashboard, audit log, newsletter consent, analytics and store setup.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'I6_VERSION', '1.0.0' );
+define( 'I6_VERSION', '1.0.1' );
 define( 'I6_FILE', __FILE__ );
 define( 'I6_DIR', plugin_dir_path( __FILE__ ) );
 define( 'I6_URL', plugin_dir_url( __FILE__ ) );
