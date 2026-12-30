@@ -1,0 +1,11 @@
+Type,SKU,Name,Published,Is featured?,Visibility in catalog,Short description,Description,Tax status,Tax class,In stock?,Stock,Low stock amount,Weight (kg),Length (cm),Width (cm),Height (cm),Allow customer reviews?,Sale price,Regular price,Categories,Images,Parent,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global,Attribute 2 name,Attribute 2 value(s),Attribute 2 visible,Attribute 2 global
+variable,I6-M-TEE-101,EXAMPLE Training Tee,-1,0,visible,One or two sentences shown beside the price.,"Fabric, fit and care.",taxable,,1,,,0.2,25,20,3,1,,,"Men, Men > Training Shirts",,,Colour,"Black, White",1,1,Size,"S, M, L, XL",1,1
+variation,I6-M-TEE-101-BLK-S,"EXAMPLE Training Tee - Black, S",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,Black,,1,Size,S,,1
+variation,I6-M-TEE-101-BLK-M,"EXAMPLE Training Tee - Black, M",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,Black,,1,Size,M,,1
+variation,I6-M-TEE-101-BLK-L,"EXAMPLE Training Tee - Black, L",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,Black,,1,Size,L,,1
+variation,I6-M-TEE-101-BLK-XL,"EXAMPLE Training Tee - Black, XL",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,Black,,1,Size,XL,,1
+variation,I6-M-TEE-101-WHT-S,"EXAMPLE Training Tee - White, S",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,White,,1,Size,S,,1
+variation,I6-M-TEE-101-WHT-M,"EXAMPLE Training Tee - White, M",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,White,,1,Size,M,,1
+variation,I6-M-TEE-101-WHT-L,"EXAMPLE Training Tee - White, L",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,White,,1,Size,L,,1
+variation,I6-M-TEE-101-WHT-XL,"EXAMPLE Training Tee - White, XL",1,,visible,,,taxable,parent,1,0,5,,,,,,,45,,,I6-M-TEE-101,Colour,White,,1,Size,XL,,1
+simple,I6-A-SHK-101,EXAMPLE Shaker Bottle,-1,,visible,One or two sentences shown beside the price.,,taxable,,1,0,5,0.15,10,10,22,1,,20,"Accessories, Accessories > Shaker Bottles",,,,,,,,,,
